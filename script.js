@@ -25,12 +25,65 @@ function formatDate(value) {
 /* Sample Tasks */
 
 const sampleTasks = [
-  { id: "sample-1", title: "Design landing page mockup", description: "Create initial layout and visual direction", category: "Design", priority: "high", due: dayOffset(1), status: "progress", created: 1 },
-  { id: "sample-2", title: "Build responsive navigation", description: "Make the header work on smaller screens", category: "Development", priority: "high", due: dayOffset(0), status: "todo", created: 2 },
-  { id: "sample-3", title: "Review project requirements", description: "Confirm deliverables and timeline", category: "Work", priority: "medium", due: dayOffset(3), status: "todo", created: 3 },
-  { id: "sample-4", title: "Update GitHub portfolio", description: "Polish project descriptions", category: "Personal", priority: "low", due: dayOffset(6), status: "todo", created: 4 },
-  { id: "sample-5", title: "Set up project structure", description: "Create files and folder organization", category: "Development", priority: "medium", due: dayOffset(-2), status: "done", created: 5 },
-  { id: "sample-6", title: "Research UI inspiration", description: "Collect dashboard design references", category: "Design", priority: "low", due: dayOffset(-1), status: "done", created: 6 }
+  { id: "sample-1", 
+    title: "Design landing page mockup", 
+    description: "Create initial layout and visual direction", 
+    category: "Design", 
+    priority: "high", 
+    due: dayOffset(1), 
+    status: "progress", 
+    created: 1 
+  },
+
+  { id: "sample-2", 
+    title: "Build responsive navigation", 
+    description: "Make the header work on smaller screens", 
+    category: "Development", 
+    priority: "high", 
+    due: dayOffset(0), 
+    status: "todo", 
+    created: 2 
+  },
+
+  { id: "sample-3", 
+    title: "Review project requirements", 
+    description: "Confirm deliverables and timeline", 
+    category: "Work", 
+    priority: "medium", 
+    due: dayOffset(3), 
+    status: "todo", 
+    created: 3 
+  },
+
+  { id: "sample-4", 
+    title: "Update GitHub portfolio", 
+    description: "Polish project descriptions", 
+    category: "Personal", 
+    priority: "low", 
+    due: dayOffset(6), 
+    status: "todo", 
+    created: 4 
+  },
+
+  { id: "sample-5", 
+    title: "Set up project structure", 
+    description: "Create files and folder organization", 
+    category: "Development", 
+    priority: "medium", 
+    due: dayOffset(-2), 
+    status: "done", 
+    created: 5 
+  },
+
+  { id: "sample-6", 
+    title: "Research UI inspiration", 
+    description: "Collect dashboard design references", 
+    category: "Design", 
+    priority: "low", 
+    due: dayOffset(-1), 
+    status: "done", 
+    created: 6 
+  }
 ];
 
 function loadTasks() {
@@ -57,10 +110,13 @@ function loadTasks() {
 function isValidTask(task) {
   return task && typeof task === "object" && typeof task.id === "string" && task.id &&
     typeof task.title === "string" && task.title.trim() &&
+
     (task.description === undefined || typeof task.description === "string") &&
+
     ["Work", "Personal", "Design", "Development"].includes(task.category) &&
     ["high", "medium", "low"].includes(task.priority) &&
     ["todo", "progress", "done"].includes(task.status) &&
+
     (task.due === "" || (typeof task.due === "string" && /^\d{4}-\d{2}-\d{2}$/.test(task.due) &&
       Number.isFinite(new Date(task.due + "T12:00:00").getTime()))) &&
     (task.created === undefined || Number.isFinite(task.created));
@@ -70,7 +126,9 @@ function saveTasks() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
     select("#storageMessage").textContent = "Data saved locally in your browser";
+
   } catch (error) {
+    
     console.warn("Unable to save tasks:", error);
     select("#storageMessage").textContent = "Changes are only available in this tab. Browser storage is unavailable; keep this tab open to retain your work.";
   }
